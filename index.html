@@ -3,634 +3,446 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión de Incidentes - UI Kit Design System</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Sistema de Gestión de Incidentes - Dashboard principal">
+    <title>Dashboard - Sistema de Gestión de Incidentes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
     <style>
-        /* Estilos adicionales solo para la documentación/demostración */
-        .demo-section {
-            margin-bottom: var(--spacing-3xl);
-            padding-bottom: var(--spacing-3xl);
-            border-bottom: var(--border-width) solid var(--color-border);
-        }
+        /* ========== ESTILOS RESPONSIVOS DEL LAYOUT ========== */
 
-        .demo-section:last-child {
-            border-bottom: none;
-        }
-
-        .demo-title {
-            font-size: var(--font-size-2xl);
-            font-weight: var(--font-weight-bold);
-            margin-bottom: var(--spacing-lg);
-            color: var(--color-primary);
-            padding-bottom: var(--spacing-md);
-            border-bottom: 3px solid var(--color-primary);
-        }
-
-        .demo-subtitle {
-            font-size: var(--font-size-lg);
-            font-weight: var(--font-weight-semibold);
-            margin-bottom: var(--spacing-md);
-            margin-top: var(--spacing-lg);
-            color: var(--color-text);
-        }
-
-        .demo-item {
-            margin-bottom: var(--spacing-lg);
-            padding: var(--spacing-md);
-            background-color: var(--color-background-secondary);
-            border-radius: var(--border-radius-lg);
-        }
-
-        .demo-code {
-            background-color: var(--color-gray-900);
-            color: #e0e0e0;
-            padding: var(--spacing-md);
-            border-radius: var(--border-radius-lg);
-            font-family: var(--font-family-mono);
-            font-size: var(--font-size-sm);
-            overflow-x: auto;
-            margin-top: var(--spacing-sm);
-        }
-
-        .demo-description {
-            font-size: var(--font-size-sm);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .demo-buttons-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-md);
-            align-items: center;
-            justify-content: flex-start;
-            padding: var(--spacing-md);
-            background-color: var(--color-background);
-            border-radius: var(--border-radius-lg);
-            border: var(--border-width) solid var(--color-border);
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .demo-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .header {
+        /* Estilos específicos para el dashboard */
+        .dashboard-header {
             background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
             color: #ffffff;
-            padding: var(--spacing-3xl) var(--spacing-lg);
-            margin-bottom: var(--spacing-3xl);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+            border-radius: var(--border-radius-xl);
             text-align: center;
         }
 
-        .header h1 {
-            margin: 0;
-            font-size: var(--font-size-4xl);
-            margin-bottom: var(--spacing-sm);
+        .dashboard-header h1 {
+            margin: 0 0 var(--spacing-sm) 0;
+            font-size: var(--font-size-3xl);
+            color: #ffffff;
         }
 
-        .header p {
+        .dashboard-header p {
             margin: 0;
+            color: rgba(255, 255, 255, 0.9);
             font-size: var(--font-size-lg);
-            opacity: 0.95;
         }
 
-        .main-container {
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f9f5ff 100%);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid var(--color-primary);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card__number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin: 0 0 var(--spacing-sm) 0;
+        }
+
+        .stat-card__label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .stat-card--success {
+            border-left-color: var(--color-success);
+            background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+        }
+
+        .stat-card--success .stat-card__number {
+            color: var(--color-success);
+        }
+
+        .stat-card--warning {
+            border-left-color: var(--color-warning);
+            background: linear-gradient(135deg, #fff3cd 0%, #fffaed 100%);
+        }
+
+        .stat-card--warning .stat-card__number {
+            color: var(--color-warning);
+        }
+
+        .stat-card--danger {
+            border-left-color: var(--color-danger);
+            background: linear-gradient(135deg, #f8d7da 0%, #faddd0 100%);
+        }
+
+        .stat-card--danger .stat-card__number {
+            color: var(--color-danger);
+        }
+
+        .recent-incidents {
+            margin-top: var(--spacing-2xl);
+        }
+
+        .recent-incidents h2 {
+            color: var(--color-text);
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-2xl);
+        }
+
+        .incidents-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .incident-item {
+            padding: var(--spacing-md);
+            background-color: var(--color-background);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-fast);
+        }
+
+        .incident-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary);
+        }
+
+        .incident-info {
+            flex-grow: 1;
+        }
+
+        .incident-title {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: var(--font-size-base);
+        }
+
+        .incident-meta {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .incident-priority {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            margin-left: var(--spacing-md);
+        }
+
+        .incident-priority--high {
+            background-color: var(--color-danger-light);
+            color: var(--color-danger-dark);
+        }
+
+        .incident-priority--medium {
+            background-color: var(--color-warning-light);
+            color: var(--color-warning-dark);
+        }
+
+        .incident-priority--low {
+            background-color: var(--color-success-light);
+            color: var(--color-success-dark);
+        }
+
+        /* ========== NAVEGACIÓN ========== */
+        nav {
+            background-color: var(--color-primary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand {
+            color: #ffffff;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+            text-decoration: none;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            text-decoration: underline;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: var(--color-gray-900);
+            color: #ffffff;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            margin-top: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin: var(--spacing-sm) 0;
+            color: #b0b0b0;
+        }
+
+        .footer-content strong {
+            color: #ffffff;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 var(--spacing-lg);
         }
 
-        .toc {
-            background-color: var(--color-primary-light);
-            border-left: 4px solid var(--color-primary);
-            padding: var(--spacing-lg);
-            margin-bottom: var(--spacing-2xl);
-            border-radius: var(--border-radius-lg);
+        /* ========== MEDIA QUERIES - RESPONSIVE ========== */
+
+        /* Tablet (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-header h1 {
+                font-size: var(--font-size-2xl);
+            }
         }
 
-        .toc h3 {
-            margin-top: 0;
-            color: var(--color-primary);
+        /* Mobile (hasta 768px) */
+        @media (max-width: 768px) {
+            nav {
+                padding: var(--spacing-md);
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: var(--spacing-sm);
+            }
+
+            .nav-links a {
+                display: block;
+                text-align: center;
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                padding: var(--spacing-lg);
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .dashboard-header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .dashboard-header p {
+                font-size: var(--font-size-base);
+            }
+
+            .incident-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-sm);
+            }
+
+            .incident-priority {
+                margin-left: 0;
+                margin-top: var(--spacing-sm);
+            }
+
+            .container {
+                padding: 0 var(--spacing-md);
+            }
         }
 
-        .toc ol {
-            margin: 0;
-            padding-left: var(--spacing-xl);
-        }
+        /* Extra small (hasta 480px) */
+        @media (max-width: 480px) {
+            .nav-brand {
+                font-size: var(--font-size-base);
+            }
 
-        .toc li {
-            margin-bottom: var(--spacing-sm);
-        }
+            .nav-links a {
+                font-size: var(--font-size-sm);
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
 
-        .toc a {
-            color: var(--color-primary);
-            text-decoration: none;
-            transition: color var(--transition-fast);
-        }
+            .stat-card {
+                padding: var(--spacing-md);
+            }
 
-        .toc a:hover {
-            color: var(--color-primary-dark);
-            text-decoration: underline;
-        }
+            .stat-card__number {
+                font-size: var(--font-size-2xl);
+            }
 
-        .demo-form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
-        }
+            .dashboard-header h1 {
+                font-size: var(--font-size-xl);
+            }
 
-        .footer {
-            background-color: var(--color-gray-900);
-            color: #ffffff;
-            padding: var(--spacing-xl) var(--spacing-lg);
-            margin-top: var(--spacing-3xl);
-            text-align: center;
-        }
-
-        .footer p {
-            margin: var(--spacing-sm) 0;
-            color: #b0b0b0;
+            footer {
+                padding: var(--spacing-lg);
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Encabezado -->
-    <header class="header">
-        <div class="main-container">
-            <h1>📋 Sistema de Gestión de Incidentes</h1>
-            <p>Librería de Componentes UI (Design System) - CSS3 Puro</p>
+    <!-- ========== NAVEGACIÓN PRINCIPAL ========== -->
+    <nav>
+        <div class="nav-container">
+            <h1 class="nav-brand">📋 Sistema de Incidentes</h1>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="reportar.html">Reportar Incidente</a></li>
+                <li><a href="tickets.html">Mis Tickets</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
-    <!-- Contenido Principal -->
-    <main class="main-container">
-        <!-- Tabla de Contenidos -->
-        <div class="toc">
-            <h3>📑 Tabla de Contenidos</h3>
-            <ol>
-                <li><a href="#botones">Botones</a></li>
-                <li><a href="#formularios">Formularios</a></li>
-                <li><a href="#tarjetas">Tarjetas (Cards)</a></li>
-                <li><a href="#alertas">Alertas</a></li>
-                <li><a href="#utilidades">Utilidades</a></li>
-            </ol>
-        </div>
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main class="container">
+        <!-- Encabezado del Dashboard -->
+        <header class="dashboard-header">
+            <h1>Bienvenido al Dashboard</h1>
+            <p>Resumen del estado actual del sistema de gestión de incidentes</p>
+        </header>
 
-        <!-- ========== SECCIÓN: BOTONES ========== -->
-        <section class="demo-section" id="botones">
-            <h2 class="demo-title">🔘 Botones</h2>
-            <p>Colección de botones con diferentes variantes de color y estado.</p>
+        <!-- ========== SECCIÓN: ESTADÍSTICAS ========== -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p class="stat-card__number">24</p>
+                <p class="stat-card__label">Incidentes Abiertos</p>
+            </article>
 
-            <div class="demo-subtitle">Variantes de Color</div>
-            <div class="demo-item">
-                <div class="demo-buttons-group">
-                    <button class="btn btn--primary">Primario</button>
-                    <button class="btn btn--secondary">Secundario</button>
-                    <button class="btn btn--success">Éxito</button>
-                    <button class="btn btn--warning">Advertencia</button>
-                    <button class="btn btn--danger">Peligro</button>
-                </div>
-            </div>
+            <article class="stat-card stat-card--success">
+                <p class="stat-card__number">87</p>
+                <p class="stat-card__label">Incidentes Resueltos</p>
+            </article>
 
-            <div class="demo-subtitle">Variantes de Estilo</div>
-            <div class="demo-item">
-                <div class="demo-buttons-group">
-                    <button class="btn btn--primary">Sólido</button>
-                    <button class="btn btn--outline">Outline</button>
-                    <button class="btn btn--ghost">Ghost</button>
-                </div>
-            </div>
+            <article class="stat-card stat-card--warning">
+                <p class="stat-card__number">5</p>
+                <p class="stat-card__label">Incidentes Pendientes</p>
+            </article>
 
-            <div class="demo-subtitle">Tamaños</div>
-            <div class="demo-item">
-                <div class="demo-buttons-group">
-                    <button class="btn btn--primary btn--sm">Pequeño</button>
-                    <button class="btn btn--primary">Normal</button>
-                    <button class="btn btn--primary btn--lg">Grande</button>
-                </div>
-            </div>
-
-            <div class="demo-subtitle">Estados</div>
-            <div class="demo-item">
-                <div class="demo-buttons-group">
-                    <button class="btn btn--primary">Normal</button>
-                    <button class="btn btn--primary" disabled>Deshabilitado</button>
-                    <button class="btn btn--block" style="max-width: 200px;">Ancho Completo</button>
-                </div>
-            </div>
-
-            <div class="demo-code">&lt;button class="btn btn--primary"&gt;Primario&lt;/button&gt;
-&lt;button class="btn btn--primary" disabled&gt;Deshabilitado&lt;/button&gt;
-&lt;button class="btn btn--outline"&gt;Outline&lt;/button&gt;</div>
+            <article class="stat-card stat-card--danger">
+                <p class="stat-card__number">3</p>
+                <p class="stat-card__label">Incidentes Críticos</p>
+            </article>
         </section>
 
-        <!-- ========== SECCIÓN: FORMULARIOS ========== -->
-        <section class="demo-section" id="formularios">
-            <h2 class="demo-title">📝 Formularios</h2>
-            <p>Componentes de formularios con validación y estados interactivos.</p>
-
-            <div class="demo-subtitle">Inputs de Texto</div>
-            <div class="demo-item">
-                <form class="demo-form-row">
-                    <div class="form-group">
-                        <label class="form-label form-label--required">Nombre Completo</label>
-                        <input type="text" class="form-control" placeholder="Ej: Juan Pérez" required>
+        <!-- ========== SECCIÓN: INCIDENTES RECIENTES ========== -->
+        <section class="recent-incidents">
+            <h2>Incidentes Recientes</h2>
+            <article class="incidents-list">
+                <div class="incident-item">
+                    <div class="incident-info">
+                        <p class="incident-title">Error en servidor de producción</p>
+                        <p class="incident-meta">ID: #001 | Categoría: Servidor | Reportado hace 2 horas</p>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control" placeholder="correo@ejemplo.com">
-                    </div>
-                </form>
-            </div>
-
-            <div class="demo-subtitle">Estados del Input</div>
-            <div class="demo-item">
-                <form class="demo-form-row">
-                    <div class="form-group">
-                        <label class="form-label">Input Normal</label>
-                        <input type="text" class="form-control" placeholder="Estado normal">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Input Enfocado</label>
-                        <input type="text" class="form-control" placeholder="Estado focus" autofocus>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Input Deshabilitado</label>
-                        <input type="text" class="form-control" placeholder="Deshabilitado" disabled>
-                    </div>
-                </form>
-            </div>
-
-            <div class="demo-subtitle">Validación</div>
-            <div class="demo-item">
-                <form class="demo-form-row">
-                    <div class="form-group">
-                        <label class="form-label">Válido</label>
-                        <input type="text" class="form-control is-valid" value="Correcto">
-                        <span class="form-help">✓ Campo completado correctamente</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Inválido</label>
-                        <input type="text" class="form-control is-invalid" value="">
-                        <span class="form-error">✗ Este campo es requerido</span>
-                    </div>
-                </form>
-            </div>
-
-            <div class="demo-subtitle">Select y Textarea</div>
-            <div class="demo-item">
-                <form class="demo-form-row">
-                    <div class="form-group">
-                        <label class="form-label">Prioridad del Incidente</label>
-                        <select class="form-control form-control--select">
-                            <option value="">Seleccionar prioridad...</option>
-                            <option value="baja">Baja</option>
-                            <option value="media">Media</option>
-                            <option value="alta">Alta</option>
-                            <option value="crítica">Crítica</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Descripción</label>
-                        <textarea class="form-control form-control--textarea" placeholder="Describe el incidente..."></textarea>
-                    </div>
-                </form>
-            </div>
-
-            <div class="demo-subtitle">Checkboxes y Radios</div>
-            <div class="demo-item">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
-                    <div>
-                        <h4 style="margin-bottom: var(--spacing-md);">Checkboxes</h4>
-                        <div class="form-check">
-                            <input type="checkbox" id="check1" class="form-check__input" checked>
-                            <label for="check1" class="form-check__label">Opción 1 (Seleccionada)</label>
-                        </div>
-                        <div class="form-check">
-                            <input type="checkbox" id="check2" class="form-check__input">
-                            <label for="check2" class="form-check__label">Opción 2</label>
-                        </div>
-                        <div class="form-check">
-                            <input type="checkbox" id="check3" class="form-check__input" disabled>
-                            <label for="check3" class="form-check__label">Opción 3 (Deshabilitada)</label>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 style="margin-bottom: var(--spacing-md);">Radios</h4>
-                        <div class="form-check">
-                            <input type="radio" id="radio1" name="estado" class="form-check__input" checked>
-                            <label for="radio1" class="form-check__label">Abierto</label>
-                        </div>
-                        <div class="form-check">
-                            <input type="radio" id="radio2" name="estado" class="form-check__input">
-                            <label for="radio2" class="form-check__label">En Progreso</label>
-                        </div>
-                        <div class="form-check">
-                            <input type="radio" id="radio3" name="estado" class="form-check__input">
-                            <label for="radio3" class="form-check__label">Cerrado</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="demo-code">&lt;div class="form-group"&gt;
-  &lt;label class="form-label form-label--required"&gt;Nombre&lt;/label&gt;
-  &lt;input type="text" class="form-control" required&gt;
-  &lt;span class="form-help"&gt;Campo requerido&lt;/span&gt;
-&lt;/div&gt;</div>
-        </section>
-
-        <!-- ========== SECCIÓN: TARJETAS ========== -->
-        <section class="demo-section" id="tarjetas">
-            <h2 class="demo-title">🎴 Tarjetas (Cards)</h2>
-            <p>Componentes de tarjetas con estructura de encabezado, cuerpo y pie.</p>
-
-            <div class="demo-subtitle">Tarjetas Básicas</div>
-            <div class="demo-cards-grid">
-                <div class="card">
-                    <div class="card__header">
-                        <h3 class="card__header-title">Incidente #001</h3>
-                        <p class="card__header-subtitle">Creado hace 2 horas</p>
-                    </div>
-                    <div class="card__body">
-                        <p>Error crítico en el servidor de base de datos. El sistema no responde a consultas de usuario.</p>
-                    </div>
-                    <div class="card__footer">
-                        <button class="btn btn--primary btn--sm">Ver Detalles</button>
-                        <button class="btn btn--outline btn--sm">Comentar</button>
-                    </div>
+                    <span class="incident-priority incident-priority--high">ALTA</span>
                 </div>
 
-                <div class="card card--primary">
-                    <div class="card__header">
-                        <h3 class="card__header-title">Incidente #002</h3>
-                        <p class="card__header-subtitle">Prioridad Alta</p>
+                <div class="incident-item">
+                    <div class="incident-info">
+                        <p class="incident-title">Falla en conexión de red</p>
+                        <p class="incident-meta">ID: #002 | Categoría: Red | Reportado hace 4 horas</p>
                     </div>
-                    <div class="card__body">
-                        <p>Problema de integración con API externa. Algunos endpoints retornan errores 500.</p>
-                    </div>
-                    <div class="card__footer">
-                        <button class="btn btn--primary btn--sm">Asignar</button>
-                    </div>
+                    <span class="incident-priority incident-priority--medium">MEDIA</span>
                 </div>
 
-                <div class="card card--success">
-                    <div class="card__header">
-                        <h3 class="card__header-title">Incidente #003</h3>
-                        <p class="card__header-subtitle">Resuelto ✓</p>
+                <div class="incident-item">
+                    <div class="incident-info">
+                        <p class="incident-title">Actualización de software completada</p>
+                        <p class="incident-meta">ID: #003 | Categoría: Software | Reportado hace 6 horas</p>
                     </div>
-                    <div class="card__body">
-                        <p>Problemas de autenticación solucionados. Los usuarios ya pueden acceder normalmente.</p>
-                    </div>
-                    <div class="card__footer">
-                        <button class="btn btn--success btn--sm">Cerrar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="demo-subtitle">Tarjetas con Variantes</div>
-            <div class="demo-cards-grid">
-                <div class="card card--warning">
-                    <div class="card__header">
-                        <h3 class="card__header-title">⚠️ Advertencia</h3>
-                    </div>
-                    <div class="card__body">
-                        <p>Límite de recursos próximo. Se recomienda optimizar las consultas.</p>
-                    </div>
+                    <span class="incident-priority incident-priority--low">BAJA</span>
                 </div>
 
-                <div class="card card--danger">
-                    <div class="card__header">
-                        <h3 class="card__header-title">🔴 Crítico</h3>
+                <div class="incident-item">
+                    <div class="incident-info">
+                        <p class="incident-title">Problema con base de datos</p>
+                        <p class="incident-meta">ID: #004 | Categoría: Hardware | Reportado hace 1 día</p>
                     </div>
-                    <div class="card__body">
-                        <p>Falla de seguridad detectada. Se han tomado medidas inmediatas.</p>
-                    </div>
+                    <span class="incident-priority incident-priority--high">ALTA</span>
                 </div>
 
-                <div class="card card--elevated">
-                    <div class="card__header">
-                        <h3 class="card__header-title">Tarjeta Elevada</h3>
+                <div class="incident-item">
+                    <div class="incident-info">
+                        <p class="incident-title">Mantenimiento preventivo realizado</p>
+                        <p class="incident-meta">ID: #005 | Categoría: Software | Reportado hace 2 días</p>
                     </div>
-                    <div class="card__body">
-                        <p>Esta tarjeta tiene una sombra más pronunciada (elevated).</p>
-                    </div>
+                    <span class="incident-priority incident-priority--low">BAJA</span>
                 </div>
-            </div>
-
-            <div class="demo-code">&lt;div class="card card--primary"&gt;
-  &lt;div class="card__header"&gt;
-    &lt;h3 class="card__header-title"&gt;Título&lt;/h3&gt;
-  &lt;/div&gt;
-  &lt;div class="card__body"&gt;Contenido&lt;/div&gt;
-  &lt;div class="card__footer"&gt;
-    &lt;button class="btn btn--primary"&gt;Acción&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</div>
-        </section>
-
-        <!-- ========== SECCIÓN: ALERTAS ========== -->
-        <section class="demo-section" id="alertas">
-            <h2 class="demo-title">🚨 Alertas</h2>
-            <p>Mensajes de alerta con diferentes variantes y opciones de cierre.</p>
-
-            <div class="demo-subtitle">Variantes de Alerta</div>
-
-            <div class="alert alert--success">
-                <span class="alert__icon">✓</span>
-                <div class="alert__content">
-                    <p class="alert__title">¡Éxito!</p>
-                    <p class="alert__message">El incidente ha sido resuelto correctamente.</p>
-                </div>
-                <button class="alert__close" aria-label="Cerrar alerta">&times;</button>
-            </div>
-
-            <div class="alert alert--info" style="margin-top: var(--spacing-lg);">
-                <span class="alert__icon">ℹ</span>
-                <div class="alert__content">
-                    <p class="alert__title">Información</p>
-                    <p class="alert__message">Se ha actualizado la información del incidente.</p>
-                </div>
-                <button class="alert__close" aria-label="Cerrar alerta">&times;</button>
-            </div>
-
-            <div class="alert alert--warning" style="margin-top: var(--spacing-lg);">
-                <span class="alert__icon">⚠</span>
-                <div class="alert__content">
-                    <p class="alert__title">Advertencia</p>
-                    <p class="alert__message">El nivel de severidad del incidente se ha incrementado.</p>
-                </div>
-                <button class="alert__close" aria-label="Cerrar alerta">&times;</button>
-            </div>
-
-            <div class="alert alert--danger" style="margin-top: var(--spacing-lg);">
-                <span class="alert__icon">✕</span>
-                <div class="alert__content">
-                    <p class="alert__title">Error Crítico</p>
-                    <p class="alert__message">El sistema ha detectado un error crítico que requiere atención inmediata.</p>
-                </div>
-                <button class="alert__close" aria-label="Cerrar alerta">&times;</button>
-            </div>
-
-            <div class="alert alert--primary" style="margin-top: var(--spacing-lg);">
-                <span class="alert__icon">★</span>
-                <div class="alert__content">
-                    <p class="alert__title">Notificación</p>
-                    <p class="alert__message">Se ha asignado un nuevo incidente a tu equipo.</p>
-                </div>
-                <button class="alert__close" aria-label="Cerrar alerta">&times;</button>
-            </div>
-
-            <div class="demo-code" style="margin-top: var(--spacing-lg);">&lt;div class="alert alert--success"&gt;
-  &lt;span class="alert__icon"&gt;✓&lt;/span&gt;
-  &lt;div class="alert__content"&gt;
-    &lt;p class="alert__title"&gt;Título&lt;/p&gt;
-    &lt;p class="alert__message"&gt;Mensaje&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;button class="alert__close"&gt;&amp;times;&lt;/button&gt;
-&lt;/div&gt;</div>
-        </section>
-
-        <!-- ========== SECCIÓN: UTILIDADES ========== -->
-        <section class="demo-section" id="utilidades">
-            <h2 class="demo-title">🛠️ Utilidades</h2>
-            <p>Clases auxiliares y componentes adicionales para flexibilidad en el diseño.</p>
-
-            <div class="demo-subtitle">Grid Layout</div>
-            <div class="demo-item">
-                <h4>Grid de 3 columnas (responsive)</h4>
-                <div class="grid grid--3col">
-                    <div style="background-color: var(--color-primary-light); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); text-align: center;">
-                        Columna 1
-                    </div>
-                    <div style="background-color: var(--color-secondary-light); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); text-align: center;">
-                        Columna 2
-                    </div>
-                    <div style="background-color: var(--color-success-light); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); text-align: center;">
-                        Columna 3
-                    </div>
-                </div>
-            </div>
-
-            <div class="demo-subtitle">Badges</div>
-            <div class="demo-item flex flex--gap-md" style="flex-wrap: wrap;">
-                <span class="badge">Por Defecto</span>
-                <span class="badge badge--primary">Primario</span>
-                <span class="badge badge--success">Éxito</span>
-                <span class="badge badge--warning">Advertencia</span>
-                <span class="badge badge--danger">Peligro</span>
-            </div>
-
-            <div class="demo-subtitle">Clases de Texto</div>
-            <div class="demo-item">
-                <p class="text--bold">Texto en negrita</p>
-                <p class="text--semibold">Texto semi-negrita</p>
-                <p class="text--primary">Texto primario</p>
-                <p class="text--success">Texto de éxito</p>
-                <p class="text--danger">Texto de peligro</p>
-                <p class="text--muted">Texto atenuado</p>
-                <p class="text--center">Texto centrado</p>
-            </div>
-
-            <div class="demo-subtitle">Flexbox Utilities</div>
-            <div class="demo-item">
-                <div class="flex flex--between" style="background-color: var(--color-gray-100); padding: var(--spacing-md); border-radius: var(--border-radius-lg); margin-bottom: var(--spacing-md);">
-                    <span>Izquierda</span>
-                    <span>Centro</span>
-                    <span>Derecha</span>
-                </div>
-                <div class="flex flex--center" style="background-color: var(--color-gray-100); padding: var(--spacing-lg); border-radius: var(--border-radius-lg);">
-                    <span>Contenido Centrado</span>
-                </div>
-            </div>
-
-            <div class="demo-code" style="margin-top: var(--spacing-lg);">&lt;div class="flex flex--between flex--gap-md"&gt;
-  &lt;button class="btn btn--primary"&gt;Guardar&lt;/button&gt;
-  &lt;button class="btn btn--outline"&gt;Cancelar&lt;/button&gt;
-&lt;/div&gt;</div>
-
-            <div class="demo-subtitle">Formulario Completo (Ejemplo Real)</div>
-            <div class="demo-item">
-                <form>
-                    <div class="form-group">
-                        <label class="form-label form-label--required">Descripción del Incidente</label>
-                        <textarea class="form-control form-control--textarea" placeholder="Describe el incidente..."></textarea>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
-                        <div class="form-group">
-                            <label class="form-label form-label--required">Prioridad</label>
-                            <select class="form-control form-control--select">
-                                <option value="">Seleccionar...</option>
-                                <option value="baja">Baja</option>
-                                <option value="media">Media</option>
-                                <option value="alta">Alta</option>
-                                <option value="crítica">Crítica</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label form-label--required">Categoría</label>
-                            <select class="form-control form-control--select">
-                                <option value="">Seleccionar...</option>
-                                <option value="servidor">Servidor</option>
-                                <option value="base-datos">Base de Datos</option>
-                                <option value="api">API</option>
-                                <option value="ui">Interfaz</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="form-check">
-                            <input type="checkbox" id="urgente" class="form-check__input">
-                            <label for="urgente" class="form-check__label">Marcar como urgente</label>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: var(--spacing-md); justify-content: flex-end;">
-                        <button type="reset" class="btn btn--outline">Limpiar</button>
-                        <button type="submit" class="btn btn--primary">Reportar Incidente</button>
-                    </div>
-                </form>
-            </div>
+            </article>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="main-container">
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
             <p><strong>Sistema de Gestión de Incidentes</strong></p>
-            <p>Librería de Componentes UI (Design System) - CSS3 Puro</p>
-            <p>© 2026 - Todas las clases están documentadas en style.css</p>
+            <p>Desarrollado con HTML5 semántico y CSS3 responsivo</p>
+            <p>&copy; 2026 - Todos los derechos reservados</p>
         </div>
     </footer>
-
-    <script>
-        // Script simple para demostración: cerrar alertas
-        document.querySelectorAll('.alert__close').forEach(button => {
-            button.addEventListener('click', function() {
-                const alert = this.closest('.alert');
-                alert.style.animation = 'slideOut 0.3s ease-out forwards';
-                setTimeout(() => alert.remove(), 300);
-            });
-        });
-
-        // Agregar animación de salida
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideOut {
-                to {
-                    opacity: 0;
-                    transform: translateY(-10px);
-                }
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
 </body>
 </html>

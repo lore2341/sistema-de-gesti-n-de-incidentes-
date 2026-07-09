@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Gestión de Incidentes - Reportar Incidente">
+    <title>Reportar Incidente - Sistema de Gestión de Incidentes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* ========== ESTILOS RESPONSIVOS DEL LAYOUT ========== */
+
+        /* Navegación */
+        nav {
+            background-color: var(--color-primary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand {
+            color: #ffffff;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+            text-decoration: none;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            text-decoration: underline;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Encabezado de página */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: #ffffff;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+            border-radius: var(--border-radius-xl);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0 0 var(--spacing-sm) 0;
+            font-size: var(--font-size-3xl);
+            color: #ffffff;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-size-lg);
+        }
+
+        /* Formulario */
+        .form-card {
+            background-color: var(--color-background);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .form-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .form-section h3 {
+            font-size: var(--font-size-lg);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-primary-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: var(--border-width) solid var(--color-border);
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-gray-900);
+            color: #ffffff;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            margin-top: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin: var(--spacing-sm) 0;
+            color: #b0b0b0;
+        }
+
+        .footer-content strong {
+            color: #ffffff;
+        }
+
+        /* ========== MEDIA QUERIES - RESPONSIVE ========== */
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .page-header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                max-width: 100%;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: var(--spacing-md);
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: var(--spacing-sm);
+            }
+
+            .nav-links a {
+                display: block;
+                text-align: center;
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+
+            .page-header {
+                padding: var(--spacing-lg);
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .page-header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .page-header p {
+                font-size: var(--font-size-base);
+            }
+
+            .form-card {
+                padding: var(--spacing-md);
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .form-section {
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .form-section h3 {
+                font-size: var(--font-size-base);
+            }
+
+            .form-row {
+                gap: var(--spacing-md);
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+
+            .form-actions .btn {
+                max-width: 100%;
+            }
+        }
+
+        /* Extra small */
+        @media (max-width: 480px) {
+            .nav-brand {
+                font-size: var(--font-size-base);
+            }
+
+            .nav-links a {
+                font-size: var(--font-size-sm);
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+
+            .page-header h1 {
+                font-size: var(--font-size-xl);
+            }
+
+            .form-card {
+                padding: var(--spacing-sm);
+            }
+
+            footer {
+                padding: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== NAVEGACIÓN PRINCIPAL ========== -->
+    <nav>
+        <div class="nav-container">
+            <h1 class="nav-brand">📋 Sistema de Incidentes</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="reportar.html" class="active">Reportar Incidente</a></li>
+                <li><a href="tickets.html">Mis Tickets</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main class="container">
+        <!-- Encabezado de página -->
+        <header class="page-header">
+            <h1>Reportar Nuevo Incidente</h1>
+            <p>Completa este formulario para registrar un nuevo incidente en el sistema</p>
+        </header>
+
+        <!-- ========== SECCIÓN: FORMULARIO ========== -->
+        <section class="form-card">
+            <form method="POST" action="#" id="incidentForm">
+                <!-- Sección: Información Básica -->
+                <article class="form-section">
+                    <h3>Información Básica</h3>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="titulo" class="form-label form-label--required">Título del Incidente</label>
+                            <input 
+                                type="text" 
+                                id="titulo" 
+                                class="form-control" 
+                                placeholder="Ej: Error en servidor de producción"
+                                required
+                                aria-describedby="titulo-help">
+                            <span class="form-help" id="titulo-help">Describe brevemente el incidente</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria" class="form-label form-label--required">Categoría</label>
+                            <select 
+                                id="categoria" 
+                                class="form-control form-control--select"
+                                required
+                                aria-describedby="categoria-help">
+                                <option value="">-- Seleccionar categoría --</option>
+                                <option value="red">Red</option>
+                                <option value="hardware">Hardware</option>
+                                <option value="software">Software</option>
+                            </select>
+                            <span class="form-help" id="categoria-help">Selecciona la categoría del incidente</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label form-label--required">Prioridad</label>
+                            <div style="padding-top: var(--spacing-sm);">
+                                <div class="form-check">
+                                    <input 
+                                        type="radio" 
+                                        id="prioridad-alta" 
+                                        name="prioridad" 
+                                        value="alta"
+                                        class="form-check__input"
+                                        required>
+                                    <label for="prioridad-alta" class="form-check__label">Alta</label>
+                                </div>
+                                <div class="form-check">
+                                    <input 
+                                        type="radio" 
+                                        id="prioridad-media" 
+                                        name="prioridad" 
+                                        value="media"
+                                        class="form-check__input">
+                                    <label for="prioridad-media" class="form-check__label">Media</label>
+                                </div>
+                                <div class="form-check">
+                                    <input 
+                                        type="radio" 
+                                        id="prioridad-baja" 
+                                        name="prioridad" 
+                                        value="baja"
+                                        class="form-check__input">
+                                    <label for="prioridad-baja" class="form-check__label">Baja</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sección: Descripción Detallada -->
+                <article class="form-section">
+                    <h3>Descripción Detallada</h3>
+
+                    <div class="form-group">
+                        <label for="descripcion" class="form-label form-label--required">Descripción</label>
+                        <textarea 
+                            id="descripcion" 
+                            class="form-control form-control--textarea"
+                            placeholder="Describe con detalle el incidente, pasos para reproducirlo, impacto, etc."
+                            required
+                            aria-describedby="descripcion-help"></textarea>
+                        <span class="form-help" id="descripcion-help">Mínimo 20 caracteres recomendado</span>
+                    </div>
+                </article>
+
+                <!-- Sección: Información Adicional -->
+                <article class="form-section">
+                    <h3>Información Adicional</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contacto" class="form-label">Email de Contacto</label>
+                            <input 
+                                type="email" 
+                                id="contacto" 
+                                class="form-control"
+                                placeholder="tu-email@ejemplo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono" class="form-label">Teléfono (Opcional)</label>
+                            <input 
+                                type="tel" 
+                                id="telefono" 
+                                class="form-control"
+                                placeholder="Ej: +34 123 456 789">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input 
+                                type="checkbox" 
+                                id="notificaciones" 
+                                class="form-check__input"
+                                checked>
+                            <label for="notificaciones" class="form-check__label">
+                                Deseo recibir notificaciones sobre el estado de este incidente
+                            </label>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Acciones del formulario -->
+                <div class="form-actions">
+                    <button type="reset" class="btn btn--outline">Limpiar</button>
+                    <button type="submit" class="btn btn--primary">Reportar Incidente</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Alerta de éxito (oculta por defecto) -->
+        <div id="successAlert" class="alert alert--success" style="display: none;">
+            <span class="alert__icon">✓</span>
+            <div class="alert__content">
+                <p class="alert__title">¡Incidente Reportado Exitosamente!</p>
+                <p class="alert__message">Tu incidente ha sido registrado en el sistema. Recibirás actualizaciones en tu email.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>Sistema de Gestión de Incidentes</strong></p>
+            <p>Desarrollado con HTML5 semántico y CSS3 responsivo</p>
+            <p>&copy; 2026 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script simple para manejar el envío del formulario
+        const form = document.getElementById('incidentForm');
+        const successAlert = document.getElementById('successAlert');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Mostrar alerta de éxito
+            successAlert.style.display = 'block';
+            
+            // Hacer scroll a la alerta
+            successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Limpiar formulario después de 2 segundos
+            setTimeout(() => {
+                form.reset();
+            }, 2000);
+
+            // Ocultar alerta después de 5 segundos
+            setTimeout(() => {
+                successAlert.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
